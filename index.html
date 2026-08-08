@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Nova AI - Smart Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ==========================================
+         SIDEBAR
+    =========================================== -->
+
+    <aside class="sidebar">
+
+        <!-- BRAND -->
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                ✦
+            </div>
+
+            <div>
+                <h2>Nova AI</h2>
+                <span>Smart Assistant</span>
+            </div>
+
+        </div>
+
+
+        <!-- NEW CHAT -->
+
+        <button
+            class="new-chat"
+            id="clearChat"
+        >
+
+            <span>＋</span>
+
+            New Chat
+
+        </button>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="side-title">
+            QUICK ACTIONS
+        </div>
+
+
+        <button
+            class="quick-btn"
+            data-message="Explain JavaScript"
+        >
+
+            💡
+
+            <span>
+                Learn JavaScript
+            </span>
+
+        </button>
+
+
+        <button
+            class="quick-btn"
+            data-message="Give me project ideas"
+        >
+
+            🚀
+
+            <span>
+                Project Ideas
+            </span>
+
+        </button>
+
+
+        <button
+            class="quick-btn"
+            data-message="Help me with DSA"
+        >
+
+            🧠
+
+            <span>
+                DSA Help
+            </span>
+
+        </button>
+
+
+        <button
+            class="quick-btn"
+            data-message="Give me coding tips"
+        >
+
+            💻
+
+            <span>
+                Coding Tips
+            </span>
+
+        </button>
+
+
+        <!-- ==========================================
+             RECENT CHATS
+        =========================================== -->
+
+        <div class="side-title recent-title">
+            RECENT CHATS
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <div class="history-search">
+
+            <span>
+                🔍
+            </span>
+
+            <input
+                type="text"
+                id="historySearch"
+                placeholder="Search chats..."
+                autocomplete="off"
+            >
+
+        </div>
+
+
+        <!-- CHAT HISTORY -->
+
+        <div
+            class="recent-chats"
+            id="recentChats"
+        >
+
+            <div class="empty-history">
+                No recent chats yet
+            </div>
+
+        </div>
+
+
+        <!-- SIDEBAR FOOTER -->
+
+        <div class="sidebar-footer">
+
+            <div class="mini-status">
+
+                <span></span>
+
+                AI System Online
+
+            </div>
+
+            <small>
+                Powered by Nova AI
+            </small>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ==========================================
+         MAIN
+    =========================================== -->
+
+    <main class="main">
+
+
+        <!-- ==========================================
+             HEADER
+        =========================================== -->
+
+        <header class="header">
+
+
+            <!-- PROFILE -->
+
+            <div class="profile">
+
+                <div class="avatar big">
+
+                    🤖
+
+                    <span class="online"></span>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Nova AI
+                    </h3>
+
+                    <p>
+                        Online • Ready to help
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- HEADER ACTIONS -->
+
+            <div class="header-actions">
+
+
+                <!-- SEARCH -->
+
+                <button
+                    id="searchBtn"
+                    title="Search chats"
+                >
+
+                    🔍
+
+                </button>
+
+
+                <!-- THEME -->
+
+                <button
+                    id="themeToggle"
+                    title="Toggle theme"
+                >
+
+                    🌙
+
+                </button>
+
+
+                <!-- CLEAR -->
+
+                <button
+                    id="clearHeader"
+                    title="Clear chat"
+                >
+
+                    🗑️
+
+                </button>
+
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ==========================================
+             CHAT AREA
+        =========================================== -->
+
+        <section
+            class="chat"
+            id="chat"
+        >
+
+
+            <!-- WELCOME -->
+
+            <div
+                class="welcome"
+                id="welcome"
+            >
+
+
+                <div class="welcome-icon">
+
+                    ✦
+
+                </div>
+
+
+                <h1>
+                    How can I help you?
+                </h1>
+
+
+                <p>
+
+                    Ask me anything. I'm here to help you
+                    learn, code and create.
+
+                </p>
+
+
+                <!-- SUGGESTIONS -->
+
+                <div class="suggestions">
+
+
+                    <button
+                        data-message="What can you do?"
+                    >
+
+                        ✨ What can you do?
+
+                    </button>
+
+
+                    <button
+                        data-message="Explain DSA"
+                    >
+
+                        🧠 Explain DSA
+
+                    </button>
+
+
+                    <button
+                        data-message="Give me coding tips"
+                    >
+
+                        💻 Coding tips
+
+                    </button>
+
+
+                    <button
+                        data-message="Give me a project idea"
+                    >
+
+                        🚀 Project idea
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==========================================
+             TYPING INDICATOR
+        =========================================== -->
+
+        <div
+            class="typing"
+            id="typing"
+        >
+
+
+            <div class="avatar">
+
+                🤖
+
+            </div>
+
+
+            <div class="typing-box">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+
+            <small>
+                Nova is typing...
+            </small>
+
+
+        </div>
+
+
+
+        <!-- ==========================================
+             INPUT SECTION
+        =========================================== -->
+
+        <footer class="input-section">
+
+
+            <div class="input-wrapper">
+
+
+                <!-- ATTACH -->
+
+                <button
+                    class="tool-btn"
+                    title="Attach file"
+                >
+
+                    📎
+
+                </button>
+
+
+                <!-- MESSAGE INPUT -->
+
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Message Nova AI..."
+                    autocomplete="off"
+                >
+
+
+                <!-- VOICE -->
+
+                <button
+                    class="tool-btn"
+                    title="Voice input"
+                >
+
+                    🎤
+
+                </button>
+
+
+                <!-- SEND -->
+
+                <button
+                    id="sendBtn"
+                    class="send-btn"
+                    title="Send message"
+                >
+
+                    ➤
+
+                </button>
+
+
+            </div>
+
+
+            <!-- DISCLAIMER -->
+
+            <p class="disclaimer">
+
+                Nova AI may make mistakes.
+                Check important information.
+
+            </p>
+
+
+        </footer>
+
+
+    </main>
+
+
+</div>
+
+
+<!-- ==========================================
+     JAVASCRIPT
+========================================== -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
